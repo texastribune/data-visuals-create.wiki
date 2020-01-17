@@ -8,4 +8,6 @@ After releasing a new version of `data-visuals-create`:
 5) Run `npm publish`, and watch the magic happen.
 6) Check [https://www.npmjs.com/package/@data-visuals/create](https://www.npmjs.com/package/@data-visuals/create) to see your latest version up on npm.
 
+If you get the error `You cannot publish over the previously published versions: <version-number>`, it's because you haven't bumped the version in `package.json` and `package-lock.json`. Change the version to the latest in `package.json`, run `npm install` to update `package-lock.json`, and commit the files.
+
 If you want each version to be published to npm, follow the above steps after each version release. Otherwise, `npm publish` will just publish the latest version.
