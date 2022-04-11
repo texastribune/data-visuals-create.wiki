@@ -23,6 +23,8 @@ Our kit allows us to serve projects locally via `npm run serve` and hot reloadin
 
 #### Build and deployment process
 
+We use Webpack to build our projects.
+
 Files in the `config/scripts/` folder:
 - `build.js`
 - `develop.js`
