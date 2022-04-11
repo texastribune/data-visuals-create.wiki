@@ -11,9 +11,9 @@ In the `templates` folder, there are three folders — `_common_`, `feature` and
 - `graphic` — files specific to graphics. Includes HTML, CSS and JS scripts unique to graphics.
 - `feature` — files specific to features. Includes HTML, CSS and JS scripts unique to features.
 
-If you edit files in the `graphic` templates folder, your changes will be present in all future graphics. The same goes for `feature` templates.
+If you edit files in the `graphic` templates folder, your changes will be present in all future graphics. The same goes for files in the `feature` templates folder.
 
-If you want to add or edit a file for both features and graphics, you'll likely work in the `_common_` folder. If there is something we include for features that we want to include for graphics, move it to the `_common_` folder.
+If you want to add or edit a file for both features and graphics, you'll likely work in the `_common_` folder. If there is something we include for features that we want to include for graphics, or vice versa, move it to the `_common_` folder.
 
 ### Locally serving
 ### Build and deployment process
