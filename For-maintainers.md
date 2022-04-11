@@ -15,11 +15,20 @@ If you edit files in the `graphic/` templates folder, your changes will be prese
 
 If you want to add or edit a file for both features and graphics, you'll likely work in the `_common_/` folder. If there is something we include for features that we want to include for graphics, or vice versa, move it to the `_common_/` folder.
 
+### Config
+
 ### Locally serving
 
 Our kit allows us to serve projects locally via `npm run serve` and hot reloading via the `serve.js` script, located in the `config/` folder.
 
 ### Build and deployment process
+
+Files in the `config/scripts/` folder:
+- `build.js`
+- `develop.js`
+- `parse.js`
+
+Files in the `config/tasks/` folder:
 
 ### Utilities
 
