@@ -17,11 +17,11 @@ If you want to add or edit a file for both features and graphics, you'll likely 
 
 ### Config
 
-### Locally serving
+#### Locally serving
 
 Our kit allows us to serve projects locally via `npm run serve` and hot reloading via the `serve.js` script, located in the `config/` folder.
 
-### Build and deployment process
+#### Build and deployment process
 
 Files in the `config/scripts/` folder:
 - `build.js`
