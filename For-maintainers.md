@@ -1,6 +1,7 @@
 This documentation is for individuals who are maintaining our kit.
 
 ## How the kit works
+
 Our kit is built in Node.js and supports two types of projects — embeddable graphics and full-page features. To set up a project, the kit clones a template for that project, in addition to files from a shared common folder, and places them in a new repository. We work in that new repository, serving our project on our local server so we can see our changes, and then build and ship the code onto a publishable URL. Final build files are stored in the `dist/` folder.
 
 <insert diagram>
@@ -57,11 +58,11 @@ And here's a brief description of the rest of the files in the `config/` folder:
 - `webpack.config.dev` - `webpack` configuration file for bundling while in development mode
 - `webpack.config.prod` - `webpack` configuration file for bundling while in production mode
 
-#### Locally serving
+#### Local serve
 
-1) When we run `npm run start`, our project is loaded on a local server. `webpack` bundles our files using the development configuration `webpack.config.dev.js`, and Browsersync runs a local server while watching our files for changes.
+1) When we run `npm run start`, our project is loaded on a local server.
 2) `npm run start` calls the script `develop.js`, located in the `config/scripts/` folder. 
-3) `develop.js` runs a few tasks — `clean`, `api` and `serve`. `serve.js` calls Browsersync.
+3) `develop.js` runs a few tasks — `clean`, `api` and `serve`. In `serve.js`, the styles and HTML are compiled, `webpack` bundles the JS using the development configuration `webpack.config.dev.js` and Browsersync runs a local server while watching our files for changes. Files are recompiled whenever changes are saved.
 
 ### Deploy
 
