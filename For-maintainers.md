@@ -1,4 +1,4 @@
-This documentation is for individuals who are maintaining our kit.
+This documentation is for individuals who are maintaining our kit. [Here's the README for kit users](https://github.com/texastribune/data-visuals-create/blob/master/README.md), which focuses more on the kit's features versus its internals.
 
 ## How the kit works
 
