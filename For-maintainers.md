@@ -68,15 +68,25 @@ We use `webpack` to build our projects.
 2) Always check out a new branch to make changes on with `git checkout -b <new-branch>`.
 3) The easiest way to make changes is creating a new graphic or feature with the local version of the kit, making changes there, migrating the changes to your new branch on `data-visuals-create` and going through these steps again. To create a project with the local version, run `path/to/data-visuals-create/bin/data-visuals-create graphic name-of-graphic`. Basically, you are just running the `data-visuals-create` executable in the `bin/` folder from wherever you are relative to the repository.
 4) Make sure you're committing often.
-5) Once you're done making changes, add the changes to the `CHANGELOG.md`. Reference previous entries for the format.
+5) Once you're done making changes, record the changes in the `CHANGELOG.md` and assign a version that the changes will be released under. Reference previous CHANGELOG entries for the format. We use [Semver](https://semver.org/) to handle versioning. Here's questions to consider when deciding if changes warrant a major version bump:
+
+- Does anything depend on what you're changing?
+- Do these changes break already existing graphics that used the previous version?
+- Does the workflow for graphics on older versions no longer work?
 
 ## How to open PR's
 
-1) Open a PR comparing your branch against the `master` branch. Make sure you include the list of changes (which you should've already recorded in the CHANGELOG) and instructions for how the reviewer should test your changes in the PR description. Here's an example.
+1) Open a PR comparing your branch against the `master` branch. Make sure you include the list of changes (which you should've already recorded in the CHANGELOG) and instructions for how the reviewer should test your changes in the PR description. [Here's an example.](https://github.com/texastribune/data-visuals-create/pull/108) Keep in mind the backwards compatibility of your changes — once they are merged in, do they break any existing configurations users have to use the kit?
 2) Request a reviewer(s).
 
 ## How to review PR's
 
-1) 
+1) Go through the list of instructions provided by the owner of the PR. Again, keep in mind backwards compatibility — what could the changes break? 
+2) Change the date next to the version that the changes are listed under in the CHANGELOG.
+3) Approve and merge the PR.
 
 ## How to release
+
+1) [Draft a release attached to the new version in GitHub.](https://github.com/texastribune/data-visuals-create/releases)
+2) Run `git pull` to pull the new version tag.
+3) Run `npm run publish` in the repository to publish the latest version to the `npm` registry, so other users can access it. You will be prompted for a one-time code, which is available in 1Password.
