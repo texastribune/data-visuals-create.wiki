@@ -20,7 +20,9 @@ If you want to add or edit a file for both features and graphics, you'll likely 
 
 ### Compile and build
 
-The `config/` folder contains the scripts and configuration files needed to work on projects on a local server, as well as compile and build the project. **Insert description of the `dist/` folder (with a screenshot). Also, explain `manifest.json` and `rev-manifest.json`.**
+The `config/` folder contains the scripts and configuration files needed to work on projects on a local server, as well as compile and build the project. To compile files, run `npm run build`. (This is helpful for debugging when something is showing up wrong on production, and you don't want to continuously deploy fixes to the URL.) 
+
+All build files are stored in the `dist/` folder. The `dist/` folder also houses `manifest.json`, which lists metadata for our projects, and `rev-manifest.json`, which maps hashed style and assets filepaths to the original paths. (See description of `rev` and `rev-replace` below for an explanation on why we do this.)
 
 Here are three of the main scripts that we execute, which are in the `config/scripts/` folder:
 - `build` - runs a series of tasks to minify, postprocess and adapt our code for viewing on a browser in production 
@@ -66,9 +68,41 @@ And here's a brief description of the rest of the files in the `config/` folder:
 
 ### Deploy
 
-Explain how we deploy the projects to a live URL.
+Scripts for deployment are in the top-level `utils/` folder. Once our files are compiled and build into the `dist/` folder, they are pushed to an S3 bucket and viewable on a live URL. 
+
+When we run `npm run deploy`, `deploy.js` is run — build are uploaded to an S3 bucket, the README is updated with the project URL and the project's metadata is logged in our [data visuals work log](https://docs.google.com/spreadsheets/d/1hCP5zGx8dNxk59gI9wBSFY2juJVM8OFCDY45VnNb2nI/edit). The work log powers the CMS graphics plugin and makes our work discoverable.
+
+### Fetch assets and data
+
+We can fetch data from Google Docs and Sheets with ease using `npm run data:fetch`. We can also push assets up to S3 using `npm run assets:push`, and pull them back down with `npm run assets:pull`. And the same goes for `workspace/` files.
+
+Here are the corresponding scripts, all of which are in the top-level `utils/` folder. All work with S3 buckets and rely on the `aws-sdk` package to do so:
+- `pull-assets`, `push-assets` - download and upload assets files to S3
+- `pull-workspace`, `push-workspace` - download and upload workspace files to S3
+- `cache-lookup` - as of April 12, 2022, I (Mandi) don't know exactly what this does. I think it provides S3 with some parameters for how long certain types of content should be cached, if caching is turned on.
+- `parse-data` - 
+
+And in the subfolder `fetch/`, there are scripts for parsing data from Google Docs and Sheets using [ArchieML](http://archieml.org/):
+- `authorize` - take care of authorization so we can connect to Google Drive
+- `doc-to-archieml` - convert Google Doc text to JSON
+- `sheet-by-range` - get a range of data in the first tab of a Google Sheet. The entry in `project.config.js` would look like:
+```
+  files: [
+    {
+      fileId: '17to7r_NkbAXQCOaLrIQyAgqWsAFCoF_SKlt0RnUG2VA',
+      type: 'gsheet',
+      options: { majorDimension: 'ROWS', range: 'A1:B2' },
+      name: 'data',
+    },
+  ]
+```
+See [this documentation](https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/get) for more information on how to specify ranges.
+- `sheet-to-data` - convert Google Sheet data to JSON
+- `get-data` - run all these tasks together
 
 ### Utilities
+
+TBD. In `app/scripts/utils/`.
 
 ## How to add and merge code changes
 
