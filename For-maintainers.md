@@ -1,7 +1,7 @@
 This documentation is for individuals who are maintaining our kit.
 
 ## How the kit works
-Our kit is built in Node.js and supports two types of projects — embeddable graphics and full-page features. To set up a project, the kit clones a template for that project, in addition to files from a shared common folder, and places them in a new repository. We work in that new repository, serving our project on our local server so we can see our changes, and then build and ship the code onto a publishable URL.
+Our kit is built in Node.js and supports two types of projects — embeddable graphics and full-page features. To set up a project, the kit clones a template for that project, in addition to files from a shared common folder, and places them in a new repository. We work in that new repository, serving our project on our local server so we can see our changes, and then build and ship the code onto a publishable URL. Final build files are stored in the `dist/` folder.
 
 <insert diagram>
 
@@ -27,19 +27,19 @@ Here are three of the main scripts that we execute, which are in the `config/scr
 - `parse` — parses our templates for metadata
 
 Each process relies on a chain of tasks, all of which are modularized into separate scripts in the `config/tasks/` folder. Here's a brief description of each:
-- `api` - takes the value of `createAPI` from our project's config file and outputs JSON to paths, allowing us to fetch this JSON and use the data
-- `clean`
-- `copy`
+- `api` - takes the value of `createAPI` from our project's config file and outputs JSON to paths, allowing us to fetch the JSON from those paths and use the data
+- `clean` - removes the `dist/` and `.tmp/` folders, which house the files generated on each build. This script is typically run first, because we always want to start fresh before a build.
+- `copy` - copy all of the files in the `assets/` folder (only copies images with valid extensions) to the `dist/assets/` folder so they're available to the final build files
 - `graphics-meta` - scrapes graphic metadata and takes screenshots of our templates to be used in the CMS graphics plugin
-- `images`
+- `images` - minify images in the `assets/` folder
 - `last-build-time` — update the project's last build time in `project.config.js`
 - `nunjucks` - creates a Nunjucks environment with custom filter functions and variables that the project uses to process Nunjucks templates. Custom Nunjucks filters take inputs and are rendered as output text.
-- `rev-replace`
-- `rev`
-- `scripts`
+- `rev` - reads all style and assets files, then MD5-hashes each file, truncates the hash to 10 characters, appends it to the filename and maps the modified path with the original path as a key-value pair in `rev-manifest.json`, which gets put in the `dist/` folder. We hash these files so that on each deploy, the old files are not cached and our code references the latest files.
+- `rev-replace` - goes through all HTML files and replaces the paths of referenced style and assets files with the respective hashed path. `rev-manifest.json` provides the mapping.
+- `scripts` - bundles JS files using `webpack`. `webpack` minifies and ["chunks"](https://webpack.js.org/guides/code-splitting/) JS code and the required libraries, in addition to taking care of the file hashing.
 - `serve` - loads files onto a local server using Browsersync
-- `styles`
-- `templates`
+- `styles` - process SaSS styles into CSS, process with `postcss` which [which takes plugins and manipulates the CSS](PostCSS can power an unlimited variety of plugins that read and manipulate your CSS), minifies CSS if we're building for production
+- `templates` - takes the Nunjucks environment created in the `nunjucks` task and compiles our Nunjucks templates into HTML, minifies HTML if we're building for production
 - `unused-css` - strips out any unused CSS to make our production files lighter weight
 
 And here's a brief description of the rest of the files in the `config/` folder:
@@ -60,7 +60,7 @@ And here's a brief description of the rest of the files in the `config/` folder:
 
 #### Build and deployment process
 
-We use `webpack` to build our projects.
+We use `webpack` to build our projects. Insert description of the `dist/` folder (with a screenshot). Also, explain `manifest.json` and `rev-manifest.json`.
 
 ### Utilities
 
