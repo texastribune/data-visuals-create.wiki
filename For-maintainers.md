@@ -23,7 +23,13 @@ The `config/` folder contains the scripts and configuration files needed to work
 
 Here are three of the main scripts that we execute, which are in the `config/scripts/` folder:
 - `build` - runs a series of tasks to minify, postprocess and adapt our code for viewing on a browser in production 
+
+<img width="399" alt="Screen Shot 2022-04-12 at 12 04 26 PM" src="https://user-images.githubusercontent.com/16274733/163016268-55202801-469f-4611-89ac-6320f8f67150.png">
+
 - `develop` — runs a subset of tasks from `build.js` and loads our code onto a local server via Browsersync
+
+<img width="488" alt="Screen Shot 2022-04-12 at 12 04 44 PM" src="https://user-images.githubusercontent.com/16274733/163016289-bbb1aba3-93bc-44e8-a270-7fe3c3fc5a95.png">
+
 - `parse` — parses our templates for metadata
 
 Each process relies on a chain of tasks, all of which are modularized into separate scripts in the `config/tasks/` folder. Here's a brief description of each:
@@ -43,11 +49,10 @@ Each process relies on a chain of tasks, all of which are modularized into separ
 - `unused-css` - strips out any unused CSS to make our production files lighter weight
 
 And here's a brief description of the rest of the files in the `config/` folder:
-- `env`
-- `legacy-polyfills`
-- `modern-polyfills`
-- `paths`
-- `utils`
+- `env` - determines whether you are in development or production mode
+- `legacy-polyfills`, `modern-polyfills` - makes features available to browsers that do not support those features, used in the `webpack` configuration
+- `paths` - takes the relative paths of folders and files in the application and provides the absolute paths
+- `utils` - 
 - `webpack-utils`
 - `webpack.config.dev`
 - `webpack.config.prod`
