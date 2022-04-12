@@ -17,9 +17,9 @@ If you edit files in the `graphic/` templates folder, your changes will be prese
 
 If you want to add or edit a file for both features and graphics, you'll likely work in the `_common_/` folder. If there is something we include for features that we want to include for graphics, or vice versa, move it to the `_common_/` folder.
 
-### Config
+### Compile and build
 
-The `config/` folder contains the scripts and configuration files needed to work on projects on a local server, as well as build and deploy the projects to a live URL. We also store our `webpack` configuration files in here — one for development and one for production.
+The `config/` folder contains the scripts and configuration files needed to work on projects on a local server, as well as compile and build the project. **Insert description of the `dist/` folder (with a screenshot). Also, explain `manifest.json` and `rev-manifest.json`.**
 
 Here are three of the main scripts that we execute, which are in the `config/scripts/` folder:
 - `build` - runs a series of tasks to minify, postprocess and adapt our code for viewing on a browser in production 
@@ -52,10 +52,10 @@ And here's a brief description of the rest of the files in the `config/` folder:
 - `env` - determines whether you are in development or production mode
 - `legacy-polyfills`, `modern-polyfills` - makes features available to browsers that do not support those features, used in the `webpack` configuration
 - `paths` - takes the relative paths of folders and files in the application and provides the absolute paths
-- `utils` - 
-- `webpack-utils`
-- `webpack.config.dev`
-- `webpack.config.prod`
+- `utils` - utility functions in `config/` scripts
+- `webpack-utils` - utility functions for `webpack`
+- `webpack.config.dev` - `webpack` configuration file for bundling while in development mode
+- `webpack.config.prod` - `webpack` configuration file for bundling while in production mode
 
 #### Locally serving
 
@@ -63,9 +63,9 @@ And here's a brief description of the rest of the files in the `config/` folder:
 2) `npm run start` calls the script `develop.js`, located in the `config/scripts/` folder. 
 3) `develop.js` runs a few tasks — `clean`, `api` and `serve`. `serve.js` calls Browsersync.
 
-#### Build and deployment process
+### Deploy
 
-We use `webpack` to build our projects. Insert description of the `dist/` folder (with a screenshot). Also, explain `manifest.json` and `rev-manifest.json`.
+Explain how we deploy the projects to a live URL.
 
 ### Utilities
 
