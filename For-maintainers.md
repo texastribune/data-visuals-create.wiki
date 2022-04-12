@@ -17,27 +17,66 @@ If you want to add or edit a file for both features and graphics, you'll likely 
 
 ### Config
 
+The `config/` folder contains the scripts and configuration files needed to work on projects on a local server, as well as build and deploy the projects to a live URL. We also store our `webpack` configuration files in here — one for development and one for production.
+
+Here are three of the main scripts that we execute, which are in the `config/scripts/` folder:
+- `build` - runs a series of tasks to minify, postprocess and adapt our code for viewing on a browser in production 
+- `develop` — runs a subset of tasks from `build.js` and loads our code onto a local server via Browsersync
+- `parse` — parses our templates for metadata
+
+Each process relies on a chain of tasks, all of which are modularized into separate scripts in the `config/tasks/` folder. Here's a brief description of each:
+- `api` - takes the value of `createAPI` from our project's config file and outputs JSON to paths, allowing us to fetch this JSON and use the data
+- `clean`
+- `copy`
+- `graphics-meta` - scrapes graphic metadata and takes screenshots of our templates to be used in the CMS graphics plugin
+- `images`
+- `last-build-time` — update the project's last build time in `project.config.js`
+- `nunjucks` - creates a Nunjucks environment with custom filter functions and variables that the project uses to process Nunjucks templates. Custom Nunjucks filters take inputs and are rendered as output text.
+- `rev-replace`
+- `rev`
+- `scripts`
+- `serve` - loads files onto a local server using Browsersync
+- `styles`
+- `templates`
+- `unused-css` - strips out any unused CSS to make our production files lighter weight
+
+And here's a brief description of the rest of the files in the `config/` folder:
+- `env`
+- `legacy-polyfills`
+- `modern-polyfills`
+- `paths`
+- `utils`
+- `webpack-utils`
+- `webpack.config.dev`
+- `webpack.config.prod`
+
 #### Locally serving
 
-Our kit allows us to serve projects locally via `npm run serve` and hot reloading via the `serve.js` script, located in the `config/` folder.
+1) When we run `npm run start`, our project is loaded on a local server. `webpack` bundles our files using the development configuration `webpack.config.dev.js`, and Browsersync runs a local server while watching our files for changes.
+2) `npm run start` calls the script `develop.js`, located in the `config/scripts/` folder. 
+3) `develop.js` runs a few tasks — `clean`, `api` and `serve`. `serve.js` calls Browsersync.
 
 #### Build and deployment process
 
-We use Webpack to build our projects.
-
-Files in the `config/scripts/` folder:
-- `build.js`
-- `develop.js`
-- `parse.js`
-
-Files in the `config/tasks/` folder:
+We use `webpack` to build our projects.
 
 ### Utilities
 
 ## How to add and merge code changes
 
+1) Make sure you have the latest code by running `git pull` inside the repository `data-visuals-create`.
+2) Always check out a new branch to make changes on with `git checkout -b <new-branch>`.
+3) The easiest way to make changes is creating a new graphic or feature with the local version of the kit, making changes there, migrating the changes to your new branch on `data-visuals-create` and going through these steps again. To create a project with the local version, run `path/to/data-visuals-create/bin/data-visuals-create graphic name-of-graphic`. Basically, you are just running the `data-visuals-create` executable in the `bin/` folder from wherever you are relative to the repository.
+4) Make sure you're committing often.
+5) Once you're done making changes, add the changes to the `CHANGELOG.md`. Reference previous entries for the format.
+
 ## How to open PR's
 
+1) Open a PR comparing your branch against the `master` branch. Make sure you include the list of changes (which you should've already recorded in the CHANGELOG) and instructions for how the reviewer should test your changes in the PR description. Here's an example.
+2) Request a reviewer(s).
+
 ## How to review PR's
+
+1) 
 
 ## How to release
