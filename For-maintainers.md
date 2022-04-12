@@ -4,7 +4,7 @@ This documentation is for individuals who are maintaining our kit.
 
 Our kit is built in Node.js and supports two types of projects — embeddable graphics and full-page features. To set up a project, the kit clones a template for that project, in addition to files from a shared common folder, and places them in a new repository. We work in that new repository, serving our project on our local server so we can see our changes, and then build and ship the code onto a publishable URL. Final build files are stored in the `dist/` folder.
 
-<insert diagram>
+**<insert diagram>**
 
 ### Templates
 
@@ -80,7 +80,6 @@ Here are the corresponding scripts, all of which are in the top-level `utils/` f
 - `pull-assets`, `push-assets` - download and upload assets files to S3
 - `pull-workspace`, `push-workspace` - download and upload workspace files to S3
 - `cache-lookup` - as of April 12, 2022, I (Mandi) don't know exactly what this does. I think it provides S3 with some parameters for how long certain types of content should be cached, if caching is turned on.
-- `parse-data` - 
 
 And in the subfolder `fetch/`, there are scripts for parsing data from Google Docs and Sheets using [ArchieML](http://archieml.org/):
 - `authorize` - take care of authorization so we can connect to Google Drive
@@ -102,7 +101,7 @@ See [this documentation](https://developers.google.com/sheets/api/reference/rest
 
 ### Utilities
 
-TBD. In `app/scripts/utils/`.
+**TBD. In `app/scripts/utils/`.**
 
 ## How to add and merge code changes
 
