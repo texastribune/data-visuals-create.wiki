@@ -103,31 +103,39 @@ See [this documentation](https://developers.google.com/sheets/api/reference/rest
 
 **TBD. In `app/scripts/utils/`.**
 
-## How to add and merge code changes
+## How to add, test and merge code changes
 
 1) Make sure you have the latest code by running `git pull` inside the repository `data-visuals-create`.
 2) Always check out a new branch to make changes on with `git checkout -b <new-branch>`.
-3) The easiest way to make changes is creating a new graphic or feature with the local version of the kit, making changes there, migrating the changes to your new branch on `data-visuals-create` and going through these steps again. To create a project with the local version, run `path/to/data-visuals-create/bin/data-visuals-create graphic name-of-graphic`. Basically, you are just running the `data-visuals-create` executable in the `bin/` folder from wherever you are relative to the repository.
-4) Make sure you're committing often.
-5) Once you're done making changes, record the changes in the `CHANGELOG.md` and assign a version that the changes will be released under. Reference previous CHANGELOG entries for the format. We use [Semver](https://semver.org/) to handle versioning. Here's questions to consider when deciding if changes warrant a major version bump:
+3) The easiest way to make and test changes is by:
+a. Create a new graphic or feature with the local version of the kit. To create a project with the local version, run `path/to/data-visuals-create/bin/data-visuals-create graphic name-of-graphic`. Basically, you are just running the `data-visuals-create` executable in the `bin/` folder from wherever you are relative to the kit repository.
+b. Make changes in that generated graphic or feature repository. That way, you can serve the project locally and see how the changes are impacting the project immediately, rather than playing a guessing game.
+b. Once you're satisfied with the changes, migrate the changes to the local version of the kit on its separate branch.
+c. Go to Step A again and generate a new graphic or feature. Did your changes work as expected? You'll go through this cycle several times before you're satisfied. Make sure you're committing your changes often.
+5) Once you're done making changes, record the changes in the kit's `CHANGELOG.md` and assign a version that the changes will be released under (but don't assign a date yet, because the date should be the day that the changes are merged in). Reference previous CHANGELOG entries for the format. We use [Semver](https://semver.org/) to handle versioning. Here's questions to consider when deciding if changes warrant a major version bump:
 
 - Does anything depend on what you're changing?
 - Do these changes break already existing graphics that used the previous version?
 - Does the workflow for graphics on older versions no longer work?
 
+6) Once you've decided on a version, change the version in `package.json` and `package-lock.json`.
+7) Make sure everything is committed and pushed up.
+
 ## How to open PR's
 
-1) Open a PR comparing your branch against the `master` branch. Make sure you include the list of changes (which you should've already recorded in the CHANGELOG) and instructions for how the reviewer should test your changes in the PR description. [Here's an example.](https://github.com/texastribune/data-visuals-create/pull/108) Keep in mind the backwards compatibility of your changes — once they are merged in, do they break any existing configurations users have to use the kit?
-2) Request a reviewer(s).
+1) Open a PR comparing your branch against the `master` branch. Make sure your branch is up-to-date with master. If it's not, you'll need to run `git rebase master` on your branch, which will take the changes on `master` and put them on your branch. Then run `git push --force-with-lease` to push your updated branch up.
+2) Make sure you include the list of changes (which you should've already recorded in the CHANGELOG) and instructions for how the reviewer should test your changes in the PR description. [Here's an example.](https://github.com/texastribune/data-visuals-create/pull/108) Keep in mind the backwards compatibility of your changes — once they are merged in, do they break any existing configurations users have to use the kit?
+3) Request a reviewer(s).
 
 ## How to review PR's
 
 1) Go through the list of instructions provided by the owner of the PR. Again, keep in mind backwards compatibility — what could the changes break? 
-2) Change the date next to the version that the changes are listed under in the CHANGELOG.
+2) Change the date next to the version that the changes are listed under in the CHANGELOG. This is the date of when the changes are merged in.
 3) Approve and merge the PR.
 
 ## How to release
 
-1) [Draft a release attached to the new version in GitHub.](https://github.com/texastribune/data-visuals-create/releases)
-2) Run `git pull` to pull the new version tag.
-3) Run `npm run publish` in the repository to publish the latest version to the `npm` registry, so other users can access it. You will be prompted for a one-time code, which is available in 1Password.
+1) [Draft a release attached to the new version in GitHub.](https://github.com/texastribune/data-visuals-create/releases) You can see how [previous releases were written](https://github.com/texastribune/data-visuals-create/releases) — it just shows the CHANGELOG entry associated with that version.
+2) Run `git checkout master` in the kit repository so you're on the `master` branch. 
+3) Run `git pull` to pull the new version tag.
+4) Run `npm run publish` in the repository to publish the latest version to the `npm` registry, so other users can access it when they run `npx @data-visuals/create@latest`. You will be prompted for a one-time code, which is available in 1Password.
