@@ -101,7 +101,24 @@ See [this documentation](https://developers.google.com/sheets/api/reference/rest
 
 ### Utilities
 
-**TBD. In `app/scripts/utils/`.**
+The kit includes helper functions that are modularized into their own scripts, ready to be imported anywhere, inside `app/scripts/utils/`. Almost all of them are documented right in the respective script. Here's a rough categorization of some of them, so users and maintainers of the kit know what's available:
+
+String helpers
+- `camel-case` - converts a string from dash or underscore separated to camelCase
+
+Number helpers
+- `clamp` - returns the minimum if n is less than the minimum, returns the maximum if n is more than the maximum, returns n if n is between the minimum and maximum
+
+D3 helpers
+- `d3-base` - generates an SVG and axes for a D3 chart
+
+Helpers for fetching data
+- `get-current-url` - returns current URL
+- `get-json` - light wrapper around fetch that assumes you're seeking a JSON response.
+- `load-json-script` - grabs the contents of a `jsonScript` created JSON inline string and returns it as a JSON object
+- `make-api-request` - a helper function for requesting data from the toolkit's API deploy
+- `parse-query-string` - converts a query string into an object, where each provided parameter is turned into a key/value pair
+- `serialize-query-string` - converts an object of key/value pairs into an encoded query string
 
 ## How to add, test and merge code changes
 
