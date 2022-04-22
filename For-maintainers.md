@@ -107,14 +107,14 @@ String helpers
 - `camel-case` - converts a string from dash or underscore separated to camelCase
 
 Number helpers
-- `clamp` - returns the minimum if n is less than the minimum, returns the maximum if n is more than the maximum, returns n if n is between the minimum and maximum
+- `clamp` - takes in three parameters — a number n, minimum number and maximum number — and returns the minimum if the n is less than the minimum, returns the maximum if n is more than the maximum, returns n if n is between the minimum and maximum
 
 D3 helpers
 - `d3-base` - generates an SVG and axes for a D3 chart
 
 Helpers for fetching data
 - `get-current-url` - returns current URL
-- `get-json` - light wrapper around fetch that assumes you're seeking a JSON response.
+- `get-json` - light wrapper around fetch that assumes you're seeking a JSON response
 - `load-json-script` - grabs the contents of a `jsonScript` created JSON inline string and returns it as a JSON object
 - `make-api-request` - a helper function for requesting data from the toolkit's API deploy
 - `parse-query-string` - converts a query string into an object, where each provided parameter is turned into a key/value pair
