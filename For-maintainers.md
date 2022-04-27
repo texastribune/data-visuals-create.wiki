@@ -4,7 +4,7 @@ This documentation is for individuals who are maintaining our kit. [Here's the R
 
 Our kit is built in Node.js and supports two types of projects — embeddable graphics and full-page features. To set up a project, the kit clones a template for that project, in addition to files from a shared common folder, and places them in a new repository. We work in that new repository, serving our project on our local server so we can see our changes, and then build and ship the code onto a publishable URL. Final build files are stored in the `dist/` folder.
 
-**[insert diagram]**
+![kit diagram](https://user-images.githubusercontent.com/16274733/165543677-549a4e89-81d5-4650-ac10-c712b0524f65.jpg)
 
 ### Templates
 
