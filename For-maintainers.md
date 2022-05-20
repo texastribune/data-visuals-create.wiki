@@ -1,5 +1,8 @@
 This documentation is for individuals who are maintaining our kit. [Here's the README for kit users](https://github.com/texastribune/data-visuals-create/blob/master/README.md), which focuses more on the kit's features versus its internals.
 
+[Slides for training on 05/20/2022 about how the kit was created](https://docs.google.com/presentation/d/1Y6fg9geISHqrePcHaeGjWW7l5amjd5i6A0pAd-_9FLY/edit#slide=id.p)
+[Recording of training on 05/20/2022](https://drive.google.com/file/d/1dRGaABiiFxsrBP2eX37zLmY-DoP45hjT/view)
+
 ## How the kit works
 
 Our kit is built in Node.js and supports two types of projects — embeddable graphics and full-page features. To set up a project, the kit clones a template for that project, in addition to files from a shared common folder, and places them in a new repository. We work in that new repository, serving our project on our local server so we can see our changes, and then build and ship the code onto a publishable URL. Final build files are stored in the `dist/` folder.
